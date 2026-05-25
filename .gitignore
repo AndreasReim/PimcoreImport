@@ -4,3 +4,5 @@ dist/
 done/
 out/
 Konvertierung.spec
+__pycache__/
+*.zip

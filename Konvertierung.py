@@ -107,7 +107,7 @@ def get_dates_str(str_in):
         elif len(start_end) == 2:
             # both start and end given
             start = start_end[0]
-            if re.search('\.', start_end[1]):
+            if re.search(r"\.", start_end[1]):
                 # end given with a date
                 end = start_end[1]
             else:
@@ -173,8 +173,11 @@ def get_objects(str_in, dicts, dictName):
 #### initialization ####
 ########################
 
-# clear screen
-os.system('cls' if os.name == 'nt' else 'clear')
+GUI_MODE = os.environ.get('PIMCORE_GUI', '').lower() in ('1', 'true', 'yes')
+
+# clear screen (nur bei Konsolenstart, nicht aus der GUI)
+if not GUI_MODE:
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 # current timestamp
 str_now = datetime.now().strftime('%Y%m%d-%H%M%S')
@@ -266,7 +269,7 @@ for DCONV in CONV:
         # loop over rows of input worksheet
         for idx_row in range(2, ws_in.max_row+1):
             # debug info
-            print(f"\n{'#'*100}\nVerarbeite {fileName_in}, Zeile {idx_row-1}\n{'#'*100}")
+            print(f"\n{'#'*93}\nVerarbeite {fileName_in}, Zeile {idx_row-1}\n{'#'*93}")
         
             if SEPARATE_WORKBOOKS:
                 # generate new output workbook object
@@ -339,7 +342,7 @@ for DCONV in CONV:
         wb_in.close()
         
         # move input workbook if no error occurred
-        if 0:#not error_occurred:
+        if not error_occurred:
             try:
                 # move input workbook to archive folder
                 os.rename(os.path.join(DCONV['DIR_IN'], fileName_in), os.path.join(DCONV['DIR_ARCHIVE'], f"{str_now} {fileName_in}"))
@@ -347,4 +350,5 @@ for DCONV in CONV:
                 pass
                 
 print(f"\nKonvertierung abgeschlossen.")
-os.system('pause' if os.name == 'nt' else "/bin/bash -c 'read -s -n 1 -p \"Press any key to continue...\"'")
+if not GUI_MODE:
+    os.system('pause' if os.name == 'nt' else "/bin/bash -c 'read -s -n 1 -p \"Press any key to continue...\"'")
