@@ -1,0 +1,30 @@
+---
+description: Bestehende Dateien nur nach Freigabe durch den Nutzer ändern
+alwaysApply: true
+---
+
+# Änderungsfreigabe
+
+Vereinbarte Regel für die Weiterentwicklung dieses Projekts.
+
+## Bestehende Dateien
+
+Änderungen an **bereits vorhandenen** Dateien im Repository dürfen nur nach ausdrücklicher Freigabe durch den Nutzer umgesetzt werden.
+
+Besonders strikt gilt das für **`Konvertierung.py`**.
+
+## Vorgehen
+
+1. **Vor der Änderung**: betroffene Datei(en), geplante Änderung und Begründung kurz darstellen (Diff-Vorschau oder konkrete Stellen).
+2. **Warten** auf Freigabe (z. B. „ja“, „freigegeben“, „umsetzen“).
+3. **Erst danach** die Datei(en) bearbeiten.
+
+Ohne Freigabe: keine Edits an bestehenden Dateien — höchstens Vorschläge im Chat oder in neuen Dateien, wenn der Nutzer das ausdrücklich wünscht.
+
+## Neue Dateien
+
+Neue Dateien (z. B. Hilfsskripte, Tests, Dokumentation) sind ohne diese Freigabe erlaubt, sofern der Nutzer sie nicht ausdrücklich vorher absprechen will.
+
+## Ausnahmen
+
+Nur auf ausdrückliche Anweisung des Nutzers („einfach ändern“, „ohne Freigabe“) darf direkt editiert werden.
